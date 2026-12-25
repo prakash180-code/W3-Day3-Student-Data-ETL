@@ -1,0 +1,285 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        -272
+      ],
+      "id": "6f4c3a33-df6e-49be-b24a-894dadc52304",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1GWYVGpL61vSAa7Ij9q6SP5RNsnwAv6Nj",
+          "mode": "list",
+          "cachedResultName": "student_enrollment_raw.csv",
+          "cachedResultUrl": "https://drive.google.com/file/d/1GWYVGpL61vSAa7Ij9q6SP5RNsnwAv6Nj/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        128,
+        -160
+      ],
+      "id": "b86302bc-a9b5-4353-ae45-bb4cd91f4c93",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "VWJR4blHEWPiZZQ5",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        -160
+      ],
+      "id": "26019d8d-d0af-4a40-baf2-b66c93a5ca73",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const data = item.json;\n\n  // 1. Student ID\n  data.Student_ID = String(data.Student_ID || '').trim();\n\n  // 2. Name - Trim and Title Case\n  data.Name = String(data.Name || '')\n    .trim()\n    .toLowerCase()\n    .replace(/\\b\\w/g, c => c.toUpperCase());\n\n  if (!data.Name) {\n    data.Name = 'MISSING';\n  }\n\n  // 3. Email - Validate email format\n  data.Email = String(data.Email || '').trim().toLowerCase();\n\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\n  if (!emailRegex.test(data.Email)) {\n    data.Email = 'INVALID_EMAIL';\n  }\n\n  // 4. Phone - Keep digits only\n  data.Phone = String(data.Phone || '').replace(/\\D/g, '');\n\n  if (data.Phone.length !== 10) {\n    data.Phone = 'MISSING';\n  }\n\n  // 5. Course - Standardise Course Names\ndata.Course = String(data.Course || '')\n  .trim()\n  .toLowerCase();\n\nconst courseMap = {\n  'python': 'Python',\n  'ml': 'Machine Learning',\n  'machine learning': 'Machine Learning',\n  'data science': 'Data Science'\n};\n\ndata.Course = courseMap[data.Course] || 'MISSING';\n\n  // 6. Fee Paid - Standardise Yes / No\n  const payment = String(data.Fee_Paid || '').trim().toLowerCase();\n\n  if (['yes', 'paid'].includes(payment)) {\n    data.Fee_Paid = 'Yes';\n    data.Status = 'Enrolled';\n  } else {\n    data.Fee_Paid = 'No';\n    data.Status = 'Not Enrolled';\n  }\n\n  // 7. City - Trim and Title Case\n  data.City = String(data.City || '')\n    .trim()\n    .toLowerCase()\n    .replace(/\\b\\w/g, c => c.toUpperCase());\n\n  if (!data.City) {\n    data.City = 'UNKNOWN';\n  }\n\n  // 8. Enrolled Date - Validate (DD-MM-YYYY)\n  const dateValue = String(data.Enrolled_Date || '').trim();\n\n  const dateMatch = dateValue.match(/^(\\d{2})-(\\d{2})-(\\d{4})$/);\n\n  if (dateMatch) {\n    const day = Number(dateMatch[1]);\n    const month = Number(dateMatch[2]);\n    const year = Number(dateMatch[3]);\n\n    const parsedDate = new Date(Date.UTC(year, month - 1, day));\n\n    if (\n      parsedDate.getUTCDate() === day &&\n      parsedDate.getUTCMonth() === month - 1 &&\n      parsedDate.getUTCFullYear() === year\n    ) {\n      data.Enrolled_Date = parsedDate.toISOString().split('T')[0];\n    } else {\n      data.Enrolled_Date = 'INVALID_DATE';\n    }\n  } else {\n    data.Enrolled_Date = 'INVALID_DATE';\n  }\n\n  return item;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        -160
+      ],
+      "id": "2ec08530-8710-4280-825b-3f742b7e115a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "Student_ID",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        704,
+        -160
+      ],
+      "id": "75bf48ec-bd0a-472e-825d-59d0cb612a5f",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8b7c51bd-0ba2-46b7-aa7d-66f0f1425f28",
+              "leftValue": "={{$json.Status}}",
+              "rightValue": "Enrolled",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        912,
+        -160
+      ],
+      "id": "652e82d8-8ee4-471d-9fd8-77cd09b8b4bf",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1136,
+        -160
+      ],
+      "id": "74625183-cd5d-413c-aa5d-38739b586e67",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "name": "students_clean.csv",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1f0GA-9yBo-9CS0sxZp2s3-fDaz-Fye1a",
+          "mode": "list",
+          "cachedResultName": "Social_Eagle",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1f0GA-9yBo-9CS0sxZp2s3-fDaz-Fye1a"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1312,
+        -160
+      ],
+      "id": "3e177566-8c4f-42ec-b267-7ed6ebecebf6",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "VWJR4blHEWPiZZQ5",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Prakash. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -208,
+        -80
+      ],
+      "id": "a400f164-c393-4e83-893e-99c2dfdac85e",
+      "name": "When chat message received",
+      "webhookId": "aa6b3b7d-f5de-414c-9c5f-624c56dc10fe"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ea86697d-1ed3-41d8-ac15-b7449101739f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5c82bc8690bb5be4608f7439d6c2a0b56f8dee32c73f1202da39fe46fd49c0aa"
+  },
+  "nodeGroups": [],
+  "id": "MMeeRP6Yrx0ODOEI",
+  "tags": []
+}

@@ -1,0 +1,34 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date,Status
+STU1001,Manoj K,INVALID_EMAIL,9876543210,Python,Yes,Chennai,2025-05-23,Enrolled
+STU1003,Ravi Kumar,INVALID_EMAIL,9123456789,Python,Yes,Madurai,2025-02-19,Enrolled
+STU1005,Karthik,INVALID_EMAIL,MISSING,Python,Yes,UNKNOWN,2025-02-08,Enrolled
+STU1006,Deepa M,deepam@gmail.com,8123456789,Data Science,Yes,Salem,2025-03-09,Enrolled
+STU1008,Kavitha,kavitha99@gmail.com,9988776655,Machine Learning,Yes,Chennai,2025-01-15,Enrolled
+STU1009,Rajesh Kk,INVALID_EMAIL,8877665544,Python,Yes,Coimbatore,2025-05-15,Enrolled
+STU1011,Arun P,arunp@gmail.com,7788990011,Python,Yes,Chennai,2025-06-17,Enrolled
+STU1012,Meena D,INVALID_EMAIL,MISSING,Machine Learning,Yes,Salem,2025-02-21,Enrolled
+STU1014,Lakshmi,INVALID_EMAIL,8811223344,Data Science,Yes,Chennai,2025-03-07,Enrolled
+STU1015,Vijay S,vijays@yahoo.com,9922334455,Machine Learning,Yes,Coimbatore,2025-04-24,Enrolled
+STU1017,Dinesh R,INVALID_EMAIL,8080808080,Data Science,Yes,Madurai,2025-02-23,Enrolled
+STU1018,Saranya,saranya22@gmail.com,MISSING,Python,Yes,Chennai,2025-02-11,Enrolled
+STU1020,Revathi M,revathim@yahoo.com,9191919191,Machine Learning,Yes,Trichy,2025-06-12,Enrolled
+STU1021,Muthu S,muthus@gmail.com,8282828282,Python,Yes,Chennai,2025-02-24,Enrolled
+STU1023,Prasanth J,prasanthj@gmail.com,7474747474,Python,Yes,Madurai,2025-03-05,Enrolled
+STU1024,Divya P,divyap@yahoo.com,8585858585,Machine Learning,Yes,Chennai,2025-06-10,Enrolled
+STU1026,Janaki R,janakir@gmail.com,9696969696,Data Science,Yes,Salem,2025-05-02,Enrolled
+STU1027,Ramesh M,INVALID_EMAIL,7878787878,Python,Yes,Chennai,2025-03-01,Enrolled
+STU1029,Gopal V,INVALID_EMAIL,9010101010,Python,Yes,Coimbatore,2025-01-12,Enrolled
+STU1030,Thenmozhi,thenmozhi@gmail.com,8121212121,Machine Learning,Yes,UNKNOWN,2025-04-13,Enrolled
+STU1032,Swetha L,INVALID_EMAIL,MISSING,Data Science,Yes,Chennai,2025-05-26,Enrolled
+STU1033,Naveen B,naveenb@gmail.com,9343434343,Python,Yes,Salem,2025-06-23,Enrolled
+STU1035,Karthi P,INVALID_EMAIL,7565656565,Python,Yes,Coimbatore,2025-02-14,Enrolled
+STU1036,Suganya T,suganyt@gmail.com,9676767676,Data Science,Yes,Madurai,2025-04-10,Enrolled
+STU1038,Indira K,indirak@gmail.com,MISSING,Machine Learning,Yes,Chennai,2025-06-01,Enrolled
+STU1039,Mohan J,mohanj@yahoo.com,9898989898,Python,Yes,Salem,2025-01-23,Enrolled
+STU1041,Kishore M,kishorem@gmail.com,8010101010,Machine Learning,Yes,Chennai,2025-02-21,Enrolled
+STU1042,Padma V,INVALID_EMAIL,9121212121,Python,Yes,Coimbatore,2025-03-22,Enrolled
+STU1044,Rekha N,rekhan@yahoo.com,MISSING,Python,Yes,Chennai,2025-02-05,Enrolled
+STU1045,Selvam K,INVALID_EMAIL,8343434343,Machine Learning,Yes,Salem,2025-02-28,Enrolled
+STU1047,Ganesh P,INVALID_EMAIL,7565656565,Python,Yes,Chennai,2025-06-27,Enrolled
+STU1048,Latha S,lathas@gmail.com,8676767676,Data Science,Yes,Coimbatore,2025-04-04,Enrolled
+STU1050,Ammu K,ammuk@gmail.com,9787878787,Machine Learning,Yes,Chennai,2025-02-13,Enrolled
